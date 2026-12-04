@@ -1,5 +1,7 @@
 # ODE Solver (SymPy + Matplotlib)
 
+[![tests](https://github.com/Shritej1104/ODE-solver/actions/workflows/tests.yml/badge.svg)](https://github.com/Shritej1104/ODE-solver/actions/workflows/tests.yml)
+
 Solves ordinary differential equations symbolically and plots a particular solution. Small maths utility from my learning notes.
 
 <p align="center"><img src="docs/example_second_order.png" width="480" alt="Solution of y'' + y = 0 with C1 = 1, C2 = 0.5"></p>
@@ -26,3 +28,7 @@ The original exploratory notebook is [`Inteactive_ODE_PDE_Solver+plotter.ipynb`]
 - Equations are written as the left-hand side of `... = 0`.
 - Input is parsed with `sympy.sympify`, which evaluates Python: only pass equations you wrote yourself.
 - Despite the notebook's name, partial differential equations are not handled.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
