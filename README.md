@@ -1,21 +1,34 @@
-# ODE-solver
-Interactive ODE solver using numpy and sympy+matplotlib 
-# Interactive ODE Solver (SymPy + Matplotlib)
+# ODE Solver (SymPy + Matplotlib)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Shritej1104/ode-solver/blob/main/ODE_Solver.ipynb)
+[![tests](https://github.com/Shritej1104/ODE-solver/actions/workflows/tests.yml/badge.svg)](https://github.com/Shritej1104/ODE-solver/actions/workflows/tests.yml)
 
-Solves and plots 1st/2nd order ODEs with a reusable function.
+Solves ordinary differential equations symbolically and plots a particular solution. Small maths utility from my learning notes.
 
-## Features
-- Symbolic solving with SymPy
-- Plotting with Matplotlib
-- Reusable `solve_and_plot(ode_expr, c1_value=1, x_range=(0,5))`
+<p align="center"><img src="docs/example_second_order.png" width="480" alt="Solution of y'' + y = 0 with C1 = 1, C2 = 0.5"></p>
 
-## Example
+## Use
+
+```bash
+pip install -r requirements.txt
+python ode_solver.py "Derivative(y(x), x) + y(x) - exp(x)"              # y' + y = e^x
+python ode_solver.py "Derivative(y(x), (x, 2)) + y(x)" --c1 1 --c2 0.5  # y'' + y = 0
+python -m pytest -q                                                       # 2 tests
+```
+
 ```python
-import sympy as sp
-x = sp.Symbol('x'); y = sp.Function('y')
 from ode_solver import solve_and_plot
-ode = sp.Derivative(y(x), x) + y(x) - sp.exp(x)
-solve_and_plot(ode, c1_value=1, x_range=(0,5))
+solve_and_plot("Derivative(y(x), x) + y(x) - exp(x)", c1_value=1, x_range=(0, 5))
+```
 
+The original exploratory notebook is [`Inteactive_ODE_PDE_Solver+plotter.ipynb`](Inteactive_ODE_PDE_Solver+plotter.ipynb)
+([open in Colab](https://colab.research.google.com/github/Shritej1104/ODE-solver/blob/main/Inteactive_ODE_PDE_Solver%2Bplotter.ipynb)).
+
+## Notes
+
+- Equations are written as the left-hand side of `... = 0`.
+- Input is parsed with `sympy.sympify`, which evaluates Python: only pass equations you wrote yourself.
+- Despite the notebook's name, partial differential equations are not handled.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
